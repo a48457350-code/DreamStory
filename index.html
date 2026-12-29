@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F1FF">
+  <meta name="description" content="5살 아이를 위한 따뜻한 그림책 도서관, 꿈나라 동화극장">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="꿈나라 동화극장">
+  <title>꿈나라 동화극장</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Offline status banner -->
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    ✈️ 오프라인 상태예요. 한 번 들었던 동화는 인터넷 없이도 다시 들을 수 있어요.
+  </div>
+
+  <!-- ================= HOME LIBRARY VIEW ================= -->
+  <div id="home-view" class="view active">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="꿈나라 동화극장 로고" class="brand-logo" width="44" height="44">
+          <div class="brand-text">
+            <h1>꿈나라 동화극장</h1>
+            <p class="brand-sub">따뜻한 그림과 목소리로 듣는 우리 아이 동화책</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="home-timer-badge" class="timer-pill hidden" aria-live="polite"></span>
+          <button type="button" id="btn-home-timer" class="icon-pill-btn" aria-label="취침 타이머">
+            <span>⏰</span><span class="btn-label">타이머</span>
+          </button>
+          <button type="button" id="btn-home-bedtime" class="icon-pill-btn" aria-label="잠자리 모드" aria-pressed="false">
+            <span>🌙</span><span class="btn-label">잠자리</span>
+          </button>
+          <button type="button" id="btn-pwa-install" class="icon-pill-btn accent hidden" aria-label="홈 화면에 앱 설치">
+            <span>📲</span><span class="btn-label">앱 설치</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <!-- Today's Pick + Random Play -->
+      <section class="hero-section" aria-label="오늘의 추천 동화">
+        <div id="today-pick" class="today-pick-slot"></div>
+        <div class="quick-banner">
+          <div class="quick-banner-text">
+            <strong>어떤 동화를 들을지 고민되나요?</strong>
+            <span>버튼을 누르면 재미있는 동화를 바로 골라 들려줘요!</span>
+          </div>
+          <button type="button" id="btn-random-story" class="btn-random">🎲 랜덤 동화 재생</button>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <nav class="category-nav" aria-label="동화 주제 선택">
+        <div id="category-tabs" class="category-tabs" role="tablist"></div>
+      </nav>
+
+      <!-- Story Library Grid -->
+      <section class="library-section" aria-label="동화책 목록">
+        <div class="section-header">
+          <h2 class="section-title">그림책 도서관</h2>
+          <span id="library-count" class="library-count"></span>
+        </div>
+        <div id="story-grid" class="story-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>꿈나라 동화극장 · 광고 없음 · 회원가입 없음 · 무료 개인용 동화책 도서관</p>
+    </footer>
+  </div>
+
+  <!-- ================= STORY PLAYER VIEW ================= -->
+  <div id="player-view" class="view" aria-label="동화 재생 화면">
+    <!-- Top bar -->
+    <header class="player-top-bar">
+      <div class="player-top-left">
+        <button type="button" id="btn-home" class="circle-btn" aria-label="홈 화면으로 이동" title="홈으로">🏠</button>
+        <div class="player-title-wrap">
+          <h2 id="player-title" class="player-title">동화 제목</h2>
+          <div class="player-sub-meta">
+            <span id="scene-counter" class="scene-counter">1 / 6</span>
+            <span id="voice-mode-badge" class="voice-mode-badge">🔊 무료 브라우저 TTS</span>
+            <span id="player-timer-badge" class="timer-pill hidden"></span>
+          </div>
+        </div>
+      </div>
+      <div class="player-top-right">
+        <button type="button" id="btn-player-fav" class="circle-btn" aria-label="즐겨찾기">🤍</button>
+        <button type="button" id="btn-player-bedtime" class="circle-btn" aria-label="잠자리 모드" title="잠자리 모드">🌙</button>
+        <button type="button" id="btn-player-timer" class="circle-btn" aria-label="취침 타이머" title="취침 타이머">⏰</button>
+        <button type="button" id="btn-fullscreen" class="circle-btn" aria-label="전체 화면" title="전체 화면">⛶</button>
+      </div>
+    </header>
+
+    <!-- Progress bar -->
+    <div class="progress-track" aria-hidden="true">
+      <div id="story-progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- Main illustration stage -->
+    <main id="story-stage" class="story-stage">
+      <div class="illustration-frame">
+        <img id="scene-image" class="scene-image" src="" alt="동화 장면 삽화">
+        <div id="scene-loading" class="scene-loading hidden">불러오는 중...</div>
+
+        <!-- Inline Error Recovery Banner -->
+        <div id="player-error-banner" class="player-error-banner hidden" role="alert">
+          <span id="player-error-text"></span>
+          <div class="error-actions">
+            <button type="button" id="btn-retry-line" class="btn-small">🔄 다시 듣기</button>
+            <button type="button" id="btn-skip-error" class="btn-small secondary">⏭️ 다음 장면</button>
+          </div>
+        </div>
+
+        <!-- Story Completion Overlay -->
+        <div id="story-end-overlay" class="story-end-overlay hidden" role="dialog" aria-modal="true" aria-label="동화 완독">
+          <div class="end-card">
+            <div class="end-stars">🌟⭐🌟</div>
+            <h3 id="end-story-title">이야기를 다 들었어요!</h3>
+            <p>정말 재미있었죠? 다음에는 어떤 동화를 들을까요?</p>
+            <div class="end-actions">
+              <button type="button" id="btn-end-replay" class="btn-secondary">🔁 다시 듣기</button>
+              <button type="button" id="btn-end-next" class="btn-primary">▶️ 다음 동화 듣기</button>
+              <button type="button" id="btn-end-home" class="btn-secondary">🏠 동화 목록</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtitle & Character Dialogue Box -->
+      <div id="subtitle-box" class="subtitle-box" aria-live="polite">
+        <span id="speaker-badge" class="speaker-badge">📖 해설자</span>
+        <p id="subtitle-text" class="subtitle-text"></p>
+      </div>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="player-controls">
+      <div id="scene-dots" class="scene-dots" aria-label="장면 선택"></div>
+
+      <div class="primary-controls">
+        <button type="button" id="btn-restart" class="ctrl-btn small" aria-label="처음부터 다시 듣기" title="처음부터">⏮️</button>
+        <button type="button" id="btn-prev-scene" class="ctrl-btn nav" aria-label="이전 장면">⬅️<span>이전</span></button>
+        <button type="button" id="btn-play-pause" class="ctrl-btn play" aria-label="재생">▶️<span>재생</span></button>
+        <button type="button" id="btn-next-scene" class="ctrl-btn nav" aria-label="다음 장면">➡️<span>다음</span></button>
+        <button type="button" id="btn-audio-drawer" class="ctrl-btn small" aria-label="소리 및 재생 설정" title="소리 설정">⚙️</button>
+      </div>
+
+      <!-- Quick toggle chips -->
+      <div class="secondary-controls">
+        <button type="button" id="btn-speed" class="toggle-chip" aria-label="재생 속도 조절">1x</button>
+        <button type="button" id="btn-subtitles" class="toggle-chip is-on" aria-label="자막 켜기/끄기">💬 자막</button>
+        <button type="button" id="btn-bgm" class="toggle-chip is-on" aria-label="배경음악 켜기/끄기">🎵 배경음악</button>
+        <button type="button" id="btn-sfx" class="toggle-chip is-on" aria-label="효과음 켜기/끄기">✨ 효과음</button>
+        <button type="button" id="btn-auto-page" class="toggle-chip is-on" aria-label="자동 페이지 넘김">📖 자동넘김</button>
+        <button type="button" id="btn-auto-next" class="toggle-chip" aria-label="자동 다음 동화 재생">⏭️ 연속재생</button>
+      </div>
+
+      <!-- Collapsible Volume & Korean Voice Selector Drawer -->
+      <div id="audio-drawer" class="audio-drawer">
+        <div class="drawer-row">
+          <label for="slider-voice-vol">🎙️ 목소리 크기</label>
+          <input id="slider-voice-vol" type="range" min="0.2" max="1" step="0.05" value="1">
+        </div>
+        <div class="drawer-row">
+          <label for="slider-bgm-vol">🎵 배경음악 크기</label>
+          <input id="slider-bgm-vol" type="range" min="0" max="0.8" step="0.05" value="0.35">
+        </div>
+        <div class="drawer-row">
+          <label for="select-korean-voice">🔊 한국어 음성</label>
+          <select id="select-korean-voice">
+            <option value="auto">캐릭터별 자동 선택 (추천)</option>
+          </select>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= SLEEP TIMER MODAL ================= -->
+  <div id="timer-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="취침 타이머 설정">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🌙 취침 타이머</h3>
+        <button type="button" id="btn-close-timer" class="circle-btn" aria-label="닫기">✕</button>
+      </div>
+      <p class="modal-desc">설정한 시간이 지나면 동화 목소리와 배경음악이 자동으로 멈춰요.</p>
+      <div class="timer-grid">
+        <button type="button" class="timer-opt" data-minutes="10">10분</button>
+        <button type="button" class="timer-opt" data-minutes="20">20분</button>
+        <button type="button" class="timer-opt" data-minutes="30">30분</button>
+        <button type="button" class="timer-opt" data-minutes="60">60분</button>
+      </div>
+      <button type="button" class="timer-cancel" data-minutes="0">타이머 끄기</button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/voice.js"></script>
+  <script src="./js/player.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

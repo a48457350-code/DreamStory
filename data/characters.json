@@ -1,0 +1,282 @@
+{
+  "version": "1.0.0",
+  "description": "꿈나라 동화극장 등장인물별 음성 프로필 (무료 브라우저 Web Speech API 전용)",
+  "characters": {
+    "narrator": {
+      "id": "narrator",
+      "name": "해설자",
+      "voiceFeature": "따뜻하고 부드러운 목소리",
+      "badgeColor": "#8B74BD",
+      "badgeBg": "#F3EEFF",
+      "avatar": "📖",
+      "tts": {
+        "pitch": 1.02,
+        "rate": 0.92,
+        "volume": 1.0,
+        "preferGender": "female"
+      },
+      "emotions": {
+        "warm": {
+          "pitchOffset": 0.0,
+          "rateOffset": 0.0
+        },
+        "exciting": {
+          "pitchOffset": 0.08,
+          "rateOffset": 0.07
+        },
+        "sleepy": {
+          "pitchOffset": -0.05,
+          "rateOffset": -0.1
+        },
+        "magical": {
+          "pitchOffset": 0.04,
+          "rateOffset": -0.04
+        }
+      }
+    },
+    "rabbit": {
+      "id": "rabbit",
+      "name": "토끼",
+      "voiceFeature": "높고 귀여운 목소리",
+      "badgeColor": "#D96B98",
+      "badgeBg": "#FFF0F6",
+      "avatar": "🐰",
+      "tts": {
+        "pitch": 1.45,
+        "rate": 1.05,
+        "volume": 1.0,
+        "preferGender": "female"
+      },
+      "emotions": {
+        "happy": {
+          "pitchOffset": 0.1,
+          "rateOffset": 0.06
+        },
+        "curious": {
+          "pitchOffset": 0.08,
+          "rateOffset": 0.02
+        },
+        "sleepy": {
+          "pitchOffset": -0.12,
+          "rateOffset": -0.12
+        }
+      }
+    },
+    "bear": {
+      "id": "bear",
+      "name": "곰",
+      "voiceFeature": "낮고 묵직한 목소리",
+      "badgeColor": "#8C5A3C",
+      "badgeBg": "#FDF3EC",
+      "avatar": "🐻",
+      "tts": {
+        "pitch": 0.72,
+        "rate": 0.84,
+        "volume": 1.0,
+        "preferGender": "male"
+      },
+      "emotions": {
+        "warm": {
+          "pitchOffset": 0.0,
+          "rateOffset": 0.0
+        },
+        "worried": {
+          "pitchOffset": -0.04,
+          "rateOffset": -0.05
+        },
+        "proud": {
+          "pitchOffset": 0.05,
+          "rateOffset": 0.04
+        }
+      }
+    },
+    "fox": {
+      "id": "fox",
+      "name": "여우",
+      "voiceFeature": "빠르고 장난스러운 목소리",
+      "badgeColor": "#D97736",
+      "badgeBg": "#FFF5EB",
+      "avatar": "🦊",
+      "tts": {
+        "pitch": 1.25,
+        "rate": 1.14,
+        "volume": 1.0,
+        "preferGender": "female"
+      },
+      "emotions": {
+        "playful": {
+          "pitchOffset": 0.08,
+          "rateOffset": 0.08
+        },
+        "worried": {
+          "pitchOffset": -0.06,
+          "rateOffset": -0.08
+        },
+        "happy": {
+          "pitchOffset": 0.1,
+          "rateOffset": 0.05
+        },
+        "sleepy": {
+          "pitchOffset": -0.1,
+          "rateOffset": -0.14
+        }
+      }
+    },
+    "dino": {
+      "id": "dino",
+      "name": "공룡",
+      "voiceFeature": "씩씩하고 익살스러운 목소리",
+      "badgeColor": "#3D9970",
+      "badgeBg": "#EDFBF3",
+      "avatar": "🦕",
+      "tts": {
+        "pitch": 1.12,
+        "rate": 1.08,
+        "volume": 1.0,
+        "preferGender": "male"
+      },
+      "emotions": {
+        "playful": {
+          "pitchOffset": 0.08,
+          "rateOffset": 0.06
+        },
+        "shy": {
+          "pitchOffset": -0.08,
+          "rateOffset": -0.08
+        },
+        "brave": {
+          "pitchOffset": 0.06,
+          "rateOffset": 0.08
+        },
+        "happy": {
+          "pitchOffset": 0.12,
+          "rateOffset": 0.08
+        }
+      }
+    },
+    "princess": {
+      "id": "princess",
+      "name": "공주",
+      "voiceFeature": "맑고 부드러운 목소리",
+      "badgeColor": "#C05CA8",
+      "badgeBg": "#FDF2FA",
+      "avatar": "👸",
+      "tts": {
+        "pitch": 1.32,
+        "rate": 0.96,
+        "volume": 1.0,
+        "preferGender": "female"
+      },
+      "emotions": {
+        "happy": {
+          "pitchOffset": 0.08,
+          "rateOffset": 0.04
+        },
+        "surprised": {
+          "pitchOffset": 0.14,
+          "rateOffset": 0.06
+        }
+      }
+    },
+    "prince": {
+      "id": "prince",
+      "name": "왕자",
+      "voiceFeature": "밝고 씩씩한 목소리",
+      "badgeColor": "#4A7EC7",
+      "badgeBg": "#EEF5FF",
+      "avatar": "🤴",
+      "tts": {
+        "pitch": 1.05,
+        "rate": 1.02,
+        "volume": 1.0,
+        "preferGender": "male"
+      },
+      "emotions": {
+        "brave": {
+          "pitchOffset": 0.06,
+          "rateOffset": 0.06
+        }
+      }
+    },
+    "wizard": {
+      "id": "wizard",
+      "name": "마법사",
+      "voiceFeature": "신비롭고 느린 목소리",
+      "badgeColor": "#5E54A4",
+      "badgeBg": "#F1F0FF",
+      "avatar": "🧙",
+      "tts": {
+        "pitch": 0.82,
+        "rate": 0.78,
+        "volume": 1.0,
+        "preferGender": "male"
+      },
+      "emotions": {
+        "magical": {
+          "pitchOffset": -0.04,
+          "rateOffset": -0.05
+        }
+      }
+    },
+    "monster": {
+      "id": "monster",
+      "name": "괴물",
+      "voiceFeature": "굵고 재미있는 목소리",
+      "badgeColor": "#6A8D47",
+      "badgeBg": "#F3F9EC",
+      "avatar": "👾",
+      "tts": {
+        "pitch": 0.65,
+        "rate": 0.88,
+        "volume": 1.0,
+        "preferGender": "male"
+      },
+      "emotions": {
+        "funny": {
+          "pitchOffset": 0.06,
+          "rateOffset": 0.05
+        }
+      }
+    },
+    "grandma": {
+      "id": "grandma",
+      "name": "할머니",
+      "voiceFeature": "포근하고 차분한 목소리",
+      "badgeColor": "#9C6B8A",
+      "badgeBg": "#FAF0F6",
+      "avatar": "👵",
+      "tts": {
+        "pitch": 0.9,
+        "rate": 0.82,
+        "volume": 1.0,
+        "preferGender": "female"
+      },
+      "emotions": {
+        "warm": {
+          "pitchOffset": 0.0,
+          "rateOffset": 0.0
+        }
+      }
+    },
+    "baby": {
+      "id": "baby",
+      "name": "아기",
+      "voiceFeature": "높고 사랑스러운 목소리",
+      "badgeColor": "#E08E45",
+      "badgeBg": "#FFF6EC",
+      "avatar": "☁️",
+      "tts": {
+        "pitch": 1.55,
+        "rate": 1.08,
+        "volume": 1.0,
+        "preferGender": "female"
+      },
+      "emotions": {
+        "happy": {
+          "pitchOffset": 0.1,
+          "rateOffset": 0.06
+        }
+      }
+    }
+  }
+}

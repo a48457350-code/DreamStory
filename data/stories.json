@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "targetLibrarySize": 50,
+  "genres": [
+    { "id": "all", "name": "전체 동화", "icon": "📚", "targetCount": 50 },
+    { "id": "animal", "name": "동물 친구", "icon": "🐾", "targetCount": 10 },
+    { "id": "royal", "name": "공주와 왕자", "icon": "👑", "targetCount": 10 },
+    { "id": "magic", "name": "마법과 모험", "icon": "✨", "targetCount": 10 },
+    { "id": "habit", "name": "생활 습관", "icon": "🌱", "targetCount": 10 },
+    { "id": "bedtime", "name": "잠자리 동화", "icon": "🌙", "targetCount": 10 }
+  ],
+  "stories": [
+    {
+      "id": "story001",
+      "title": "달나라에 간 아기 토끼",
+      "genre": "magic",
+      "genreLabel": "마법과 모험",
+      "isBedtimeRecommended": true,
+      "summary": "보름달이 궁금한 아기 토끼 몽이가 별빛 아기 구름을 타고 달나라로 떠나는 포근한 밤하늘 모험 이야기예요.",
+      "cover": "stories/story001/cover.webp",
+      "dataPath": "stories/story001/story.json",
+      "durationText": "약 3분",
+      "sceneCount": 6,
+      "age": "5세 추천",
+      "characters": ["해설자", "아기 토끼 몽이", "별빛 아기 구름", "달님 할머니"],
+      "themeColor": "#E9E2FA"
+    },
+    {
+      "id": "story002",
+      "title": "방귀쟁이 아기 공룡",
+      "genre": "animal",
+      "genreLabel": "동물 친구",
+      "isBedtimeRecommended": false,
+      "summary": "군고구마를 너무 좋아하는 아기 공룡 뿡이가 자신의 특별한 로켓 방귀로 숲속 친구들을 돕는 유쾌한 이야기예요.",
+      "cover": "stories/story002/cover.webp",
+      "dataPath": "stories/story002/story.json",
+      "durationText": "약 3분",
+      "sceneCount": 6,
+      "age": "5세 추천",
+      "characters": ["해설자", "아기 공룡 뿡이", "여우 또또", "곰 보리"],
+      "themeColor": "#E2F5E9"
+    },
+    {
+      "id": "story003",
+      "title": "별을 잃어버린 작은 여우",
+      "genre": "bedtime",
+      "genreLabel": "잠자리 동화",
+      "isBedtimeRecommended": true,
+      "summary": "매일 밤 인사하던 작은 별이 보이지 않아 숲속으로 찾아 나선 작은 여우 루루의 잔잔하고 따뜻한 잠자리 동화예요.",
+      "cover": "stories/story003/cover.webp",
+      "dataPath": "stories/story003/story.json",
+      "durationText": "약 3분",
+      "sceneCount": 6,
+      "age": "5세 추천",
+      "characters": ["해설자", "작은 여우 루루", "꼬마 토끼 하양이", "곰 아저씨"],
+      "themeColor": "#E6EEF8"
+    }
+  ]
+}

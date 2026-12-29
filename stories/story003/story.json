@@ -1,0 +1,209 @@
+{
+  "id": "story003",
+  "title": "별을 잃어버린 작은 여우",
+  "genre": "bedtime",
+  "genreLabel": "잠자리 동화",
+  "isBedtimeRecommended": true,
+  "summary": "매일 밤 인사하던 작은 별이 보이지 않아 숲속으로 찾아 나선 작은 여우 루루의 잔잔하고 따뜻한 잠자리 동화예요.",
+  "cover": "stories/story003/cover.webp",
+  "durationText": "약 3분",
+  "bgm": {
+    "src": "sounds/bgm_lullaby.mp3",
+    "volume": 0.2,
+    "duckVolume": 0.07
+  },
+  "characters": [
+    {
+      "role": "narrator",
+      "displayName": "해설자"
+    },
+    {
+      "role": "fox",
+      "displayName": "작은 여우 루루"
+    },
+    {
+      "role": "rabbit",
+      "displayName": "꼬마 토끼 하양이"
+    },
+    {
+      "role": "bear",
+      "displayName": "곰 아저씨"
+    }
+  ],
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "image": "stories/story003/images/scene01.webp",
+      "alt": "민트색 털목도리를 맨 작은 여우 루루가 구름 낀 저녁 하늘을 걱정스러운 눈으로 올려다보는 모습",
+      "sfx": "sounds/sfx_wind.mp3",
+      "lines": [
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "warm",
+          "text": "매일 밤 반짝이는 작은 별 하나를 친구처럼 바라보며 잠들던 작은 여우 루루가 있었어요.",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "fox",
+          "speaker": "작은 여우 루루",
+          "emotion": "worried",
+          "text": "어라? 이상하다. 매일 인사하던 내 작은 별이 오늘 밤엔 보이지 않아! 어디로 가 버린 걸까?",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "warm",
+          "text": "회색빛 구름이 덮인 저녁 하늘을 바라보며, 루루는 걱정이 가득한 눈으로 언덕을 내려왔어요.",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "sceneNumber": 2,
+      "image": "stories/story003/images/scene02.webp",
+      "alt": "반딧불이가 빛나는 밤숲에서 커다란 나무 아래 꼬마 토끼 하양이를 만나 이야기하는 작은 여우 루루",
+      "sfx": "sounds/sfx_footsteps.mp3",
+      "lines": [
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "warm",
+          "text": "반딧불이가 은은하게 빛나는 밤숲을 걷던 루루는, 커다란 나무 아래에서 꼬마 토끼 하양이를 만났어요.",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "fox",
+          "speaker": "작은 여우 루루",
+          "emotion": "worried",
+          "text": "하양아, 안녕! 혹시 내 반짝이는 작은 별 못 봤어? 하늘에서 사라져 버렸어!",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "rabbit",
+          "speaker": "꼬마 토끼 하양이",
+          "emotion": "curious",
+          "text": "응? 조금 전에 노란 반짝임이 시냇물 쪽으로 쪼르르 흘러가는 걸 본 것 같아! 같이 가 볼까?",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "sceneNumber": 3,
+      "image": "stories/story003/images/scene03.webp",
+      "alt": "반딧불이가 비추는 숲속 돌길을 따라 시냇가로 함께 걸어가는 작은 여우 루루와 꼬마 토끼 하양이",
+      "sfx": "sounds/sfx_stream.mp3",
+      "lines": [
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "warm",
+          "text": "루루와 하양이는 반딧불이의 안내를 받으며, 조용한 숲속 돌다리를 따라 사뿐사뿐 걸어갔어요.",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "fox",
+          "speaker": "작은 여우 루루",
+          "emotion": "warm",
+          "text": "하양아, 같이 찾아 줘서 정말 고마워. 시냇가에 가면 내 별을 만날 수 있겠지?",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "rabbit",
+          "speaker": "꼬마 토끼 하양이",
+          "emotion": "happy",
+          "text": "물론이지! 우리 꼭 찾아낼 수 있을 거야. 저기 물소리가 들려!",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "sceneNumber": 4,
+      "image": "stories/story003/images/scene04.webp",
+      "alt": "시냇가에서 낚시하는 다정한 곰 아저씨가 물 위에 비친 반짝이는 황금빛 별을 루루와 하양이에게 보여 주는 장면",
+      "sfx": "sounds/sfx_stream.mp3",
+      "lines": [
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "warm",
+          "text": "잔잔한 시냇가에 도착하자, 낚시를 하던 다정한 곰 아저씨가 빙그레 웃으며 물 위를 가리켰어요.",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "bear",
+          "speaker": "곰 아저씨",
+          "emotion": "warm",
+          "text": "허허, 작은 여우야, 너무 걱정하지 말거라. 저기 반짝이는 물속을 가만히 들여다보렴.",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "fox",
+          "speaker": "작은 여우 루루",
+          "emotion": "happy",
+          "text": "우와! 물결 위에서 내 작은 별이 반짝반짝 춤을 추고 있어! 정말 예쁘다!",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "sceneNumber": 5,
+      "image": "stories/story003/images/scene05.webp",
+      "alt": "구름이 걷힌 밤하늘에서 환하게 빛나는 황금빛 별을 곰 아저씨, 하양이, 루루가 함께 올려다보며 미소 짓는 장면",
+      "sfx": "sounds/sfx_magic.mp3",
+      "lines": [
+        {
+          "character": "bear",
+          "speaker": "곰 아저씨",
+          "emotion": "warm",
+          "text": "이제 고개를 들어 밤하늘도 올려다보렴. 구름이 지나가면 진짜 별이 너를 기다리고 있단다.",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "fox",
+          "speaker": "작은 여우 루루",
+          "emotion": "happy",
+          "text": "와아! 구름이 걷히니까 하늘에서 내 별이 더 환하게 웃고 있어! 사라진 게 아니었구나!",
+          "pauseAfterMs": 450
+        },
+        {
+          "character": "rabbit",
+          "speaker": "꼬마 토끼 하양이",
+          "emotion": "happy",
+          "text": "정말 다행이야, 루루야! 별님이 구름 뒤에 잠깐 숨바꼭질을 하고 있었나 봐!",
+          "pauseAfterMs": 700
+        }
+      ]
+    },
+    {
+      "sceneNumber": 6,
+      "image": "stories/story003/images/scene06.webp",
+      "alt": "따스한 나무 집 이끼 침대 위에서 창밖의 빛나는 별을 보며 포근하게 잠든 작은 여우 루루",
+      "sfx": "sounds/sfx_wind.mp3",
+      "lines": [
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "sleepy",
+          "text": "별은 언제나 그 자리에서 루루를 지켜보고 있었어요. 마음이 포근해진 루루는 친구들에게 잘 자 인사를 하고 집으로 돌아왔답니다.",
+          "pauseAfterMs": 500
+        },
+        {
+          "character": "fox",
+          "speaker": "작은 여우 루루",
+          "emotion": "sleepy",
+          "text": "작은 별아, 오늘 밤도 반짝여 줘서 고마워. 내일 밤에도 또 인사하자. 잘 자...",
+          "pauseAfterMs": 550
+        },
+        {
+          "character": "narrator",
+          "speaker": "해설자",
+          "emotion": "sleepy",
+          "text": "따스한 나무 집 이끼 침대 위에서, 작은 여우 루루는 창밖의 별빛을 보며 행복한 꿈나라로 떠났답니다.",
+          "pauseAfterMs": 900
+        }
+      ]
+    }
+  ]
+}
