@@ -4,21 +4,21 @@
  * - Lazily caches played story images/audio on demand with a bounded cache size
  *   so 50-story expansion never bloats device storage.
  */
-const SHELL_CACHE = 'dreamstory-shell-v1.1.0';
-const MEDIA_CACHE = 'dreamstory-media-v1.1.0';
+const SHELL_CACHE = 'dreamstory-shell-v1.1.1';
+const MEDIA_CACHE = 'dreamstory-media-v1.1.1';
 const MAX_MEDIA_ENTRIES = 120;
 
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './css/style.css',
-  './js/storage.js',
-  './js/voice.js',
-  './js/player.js',
-  './js/app.js',
-  './data/stories.json',
-  './data/characters.json',
+  './manifest.json?v=1.1.1',
+  './css/style.css?v=1.1.1',
+  './js/storage.js?v=1.1.1',
+  './js/voice.js?v=1.1.1',
+  './js/player.js?v=1.1.1',
+  './js/app.js?v=1.1.1',
+  './data/stories.json?v=1.1.1',
+  './data/characters.json?v=1.1.1',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
@@ -79,7 +79,7 @@ self.addEventListener('fetch', (event) => {
 
   // Network-first with cache fallback for HTML/JS/CSS/JSON
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();

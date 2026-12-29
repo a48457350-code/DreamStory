@@ -25,6 +25,6 @@ console.log('18 MP3 routes, stale events, pause/resume and stop: PASS');
 const handlers={},deleted=[];
 let activation;
 const self={registration:{scope:'https://example.com/DreamStory/'},location:{origin:'https://example.com'},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting(){},clients:{claim(){}}};
-vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,caches:{keys:async()=>['dreamstory-shell-v1.0','dreamstory-media-v1.0','dreamstory-shell-v1.1.0','dreamstory-media-v1.1.0','other-project-cache'],delete:async k=>deleted.push(k)}});
+vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,caches:{keys:async()=>['dreamstory-shell-v1.0','dreamstory-media-v1.0','dreamstory-shell-v1.1.1','dreamstory-media-v1.1.1','other-project-cache'],delete:async k=>deleted.push(k)}});
 handlers.activate({waitUntil:p=>activation=p});
 activation.then(()=>{assert.deepEqual(deleted.sort(),['dreamstory-media-v1.0','dreamstory-shell-v1.0']);let intercepted=false;handlers.fetch({request:{method:'GET',url:'https://example.com/Other/index.html',headers:{has:()=>false}},respondWith:()=>intercepted=true});assert(!intercepted);handlers.fetch({request:{method:'GET',url:'https://example.com/DreamStory/a.mp3',headers:{has:k=>k==='Range'}},respondWith:()=>intercepted=true});assert(!intercepted);console.log('Cache upgrade preserves other projects; MP3 byte-range passthrough: PASS')}).catch(e=>{console.error(e);process.exitCode=1});

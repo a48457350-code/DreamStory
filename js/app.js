@@ -33,8 +33,8 @@
 
     try {
       const [storiesRes, charsRes] = await Promise.all([
-        fetch('data/stories.json'),
-        fetch('data/characters.json')
+        fetch('data/stories.json?v=1.1.1', { cache: 'no-cache' }),
+        fetch('data/characters.json?v=1.1.1', { cache: 'no-cache' })
       ]);
       if (!storiesRes.ok || !charsRes.ok) {
         throw new Error('동화 목록을 불러오지 못했어요.');
@@ -302,7 +302,7 @@
     try {
       let storyData = state.storyCache.get(storyId);
       if (!storyData) {
-        const res = await fetch(entry.dataPath);
+        const res = await fetch(entry.dataPath + '?v=1.1.1', { cache: 'no-cache' });
         if (!res.ok) throw new Error('동화 데이터를 불러오지 못했어요.');
         storyData = await res.json();
         state.storyCache.set(storyId, storyData);
@@ -323,7 +323,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
     }
   }
 
