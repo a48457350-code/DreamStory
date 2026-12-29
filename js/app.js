@@ -33,8 +33,8 @@
 
     try {
       const [storiesRes, charsRes] = await Promise.all([
-        fetch('data/stories.json?v=1.1.1', { cache: 'no-cache' }),
-        fetch('data/characters.json?v=1.1.1', { cache: 'no-cache' })
+        fetch(global.DreamAsset('data/stories.json'), {cache: 'no-cache'}),
+        fetch(global.DreamAsset('data/characters.json'), {cache: 'no-cache'})
       ]);
       if (!storiesRes.ok || !charsRes.ok) {
         throw new Error('동화 목록을 불러오지 못했어요.');
@@ -178,7 +178,7 @@
     box.innerHTML = `
       <div class="today-card" style="--card-tint: ${pick.themeColor}">
         <div class="today-cover-wrap">
-          <img src="${pick.cover}" alt="${pick.title} 표지" class="today-cover" loading="eager">
+          <img src="${global.DreamAsset(pick.cover)}" alt="${pick.title} 표지" class="today-cover" loading="eager">
           <span class="today-badge">${isBedtime ? '🌙 잠자리 추천 동화' : '🌟 오늘의 추천 동화'}</span>
         </div>
         <div class="today-info">
@@ -188,7 +188,6 @@
             <span>${pick.durationText}</span>
             <span class="meta-dot">·</span>
             <span>${pick.sceneCount}장면</span>
-            ${pick.voiceMode === 'ai' ? '<span class="genre-chip">AI 캐릭터 음성</span>' : ''}
           </div>
           <h2>${pick.title}</h2>
           <p>${pick.summary}</p>
@@ -263,7 +262,7 @@
 
       card.innerHTML = `
         <div class="card-cover-wrap">
-          <img src="${story.cover}" alt="${story.title} 표지" class="card-cover" loading="lazy">
+          <img src="${global.DreamAsset(story.cover)}" alt="${story.title} 표지" class="card-cover" loading="lazy">
           <button type="button" class="card-fav-btn" aria-label="즐겨찾기">${isFav ? '❤️' : '🤍'}</button>
           ${isDone ? '<span class="card-done-badge">⭐ 다 들었어요</span>' : ''}
         </div>
@@ -273,7 +272,6 @@
             <span class="duration-chip">⏱️ ${story.durationText}</span>
           </div>
           <h3 class="card-title">${story.title}</h3>
-          ${story.voiceMode === 'ai' ? '<span class="voice-mode-badge">🎙️ AI 생성 캐릭터 음성</span>' : '<span class="voice-mode-badge">기기 TTS</span>'}
           <p class="card-summary">${story.summary}</p>
           <div class="card-actions">
             <button type="button" class="btn-card-play">${hasResume ? `▶️ ${progress.sceneIndex + 1}장면 이어 듣기` : '▶️ 동화 듣기'}</button>
@@ -302,7 +300,7 @@
     try {
       let storyData = state.storyCache.get(storyId);
       if (!storyData) {
-        const res = await fetch(entry.dataPath + '?v=1.1.1', { cache: 'no-cache' });
+        const res = await fetch(global.DreamAsset(entry.dataPath), {cache: 'no-cache'});
         if (!res.ok) throw new Error('동화 데이터를 불러오지 못했어요.');
         storyData = await res.json();
         state.storyCache.set(storyId, storyData);
@@ -323,7 +321,7 @@
 
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(() => {});
     }
   }
 

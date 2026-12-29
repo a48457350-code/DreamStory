@@ -43,8 +43,7 @@
           "emotion": "warm",
           "text": "어느 반짝이는 밤, 창가에 앉은 아기 토끼 몽이가 커다란 보름달을 바라보았어요.",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s01_l01.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s01_l01.mp3"
         },
         {
           "character": "rabbit",
@@ -52,8 +51,7 @@
           "emotion": "curious",
           "text": "우와, 저기 노란 달나라에는 무엇이 있을까? 꼭 한 번 놀러 가 보고 싶어!",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s01_l02.mp3",
-          "voiceStyle": "F4"
+          "audio": "stories/story001/audio/s01_l02.mp3"
         },
         {
           "character": "narrator",
@@ -61,8 +59,7 @@
           "emotion": "warm",
           "text": "몽이는 하늘색 별무늬 목도리를 꼭 매고, 반짝이는 밤하늘을 향해 두 손을 뻗어 보았답니다.",
           "pauseAfterMs": 700,
-          "audio": "stories/story001/audio/s01_l03.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s01_l03.mp3"
         }
       ]
     },
@@ -78,8 +75,7 @@
           "emotion": "happy",
           "text": "안녕, 몽이야! 나는 별빛 아기 구름이야. 내 등에 올라타면 달나라까지 데려다 줄게!",
           "pauseAfterMs": 400,
-          "audio": "stories/story001/audio/s02_l01.mp3",
-          "voiceStyle": "M1"
+          "audio": "stories/story001/audio/s02_l01.mp3"
         },
         {
           "character": "rabbit",
@@ -87,8 +83,7 @@
           "emotion": "happy",
           "text": "정말? 와, 신난다! 푹신푹신해서 꼭 솜사탕 같아. 아기 구름아, 우리 출발하자!",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s02_l02.mp3",
-          "voiceStyle": "F4"
+          "audio": "stories/story001/audio/s02_l02.mp3"
         },
         {
           "character": "narrator",
@@ -96,8 +91,7 @@
           "emotion": "magical",
           "text": "몽이를 태운 별빛 아기 구름은 반짝이는 별가루를 남기며, 보랏빛 밤하늘 위로 둥실둥실 날아올랐어요.",
           "pauseAfterMs": 700,
-          "audio": "stories/story001/audio/s02_l03.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s02_l03.mp3"
         }
       ]
     },
@@ -113,8 +107,7 @@
           "emotion": "exciting",
           "text": "무지개 은하수 미끄럼틀을 슝 지나자, 드디어 포근하고 노란 달나라에 도착했어요.",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s03_l01.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s03_l01.mp3"
         },
         {
           "character": "rabbit",
@@ -122,8 +115,7 @@
           "emotion": "happy",
           "text": "우와! 달나라 땅이 치즈처럼 말랑말랑해! 한 번 깡총 뛰면 하늘 높이 날아오를 것 같아!",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s03_l02.mp3",
-          "voiceStyle": "F4"
+          "audio": "stories/story001/audio/s03_l02.mp3"
         },
         {
           "character": "narrator",
@@ -131,8 +123,7 @@
           "emotion": "warm",
           "text": "몽이는 깡총깡총 신나게 뛰어놀며, 저 멀리 파랗게 빛나는 지구에 손을 흔들어 주었어요.",
           "pauseAfterMs": 700,
-          "audio": "stories/story001/audio/s03_l03.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s03_l03.mp3"
         }
       ]
     },
@@ -148,8 +139,7 @@
           "emotion": "warm",
           "text": "어서 오렴, 귀여운 아기 토끼야. 먼 길을 날아오느라 배고팠지? 따뜻한 별빛 떡과 우유를 좀 먹으렴.",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s04_l01.mp3",
-          "voiceStyle": "F3"
+          "audio": "stories/story001/audio/s04_l01.mp3"
         },
         {
           "character": "rabbit",
@@ -157,8 +147,7 @@
           "emotion": "happy",
           "text": "감사합니다, 달님 할머니! 냠냠, 와! 입안에서 반짝반짝 달콤한 맛이 나요!",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s04_l02.mp3",
-          "voiceStyle": "F4"
+          "audio": "stories/story001/audio/s04_l02.mp3"
         },
         {
           "character": "narrator",
@@ -166,8 +155,7 @@
           "emotion": "warm",
           "text": "아늑한 달나라 오두막 안에서, 달님 할머니와 몽이는 도란도란 재미있는 이야기를 나누었어요.",
           "pauseAfterMs": 700,
-          "audio": "stories/story001/audio/s04_l03.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s04_l03.mp3"
         }
       ]
     },
@@ -183,8 +171,7 @@
           "emotion": "warm",
           "text": "몽이야, 이제 밤하늘에 별빛을 뿌려 줄 시간이란다. 지구에 있는 친구들이 어둡지 않게 같이 도와줄래?",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s05_l01.mp3",
-          "voiceStyle": "F3"
+          "audio": "stories/story001/audio/s05_l01.mp3"
         },
         {
           "character": "rabbit",
@@ -192,8 +179,7 @@
           "emotion": "happy",
           "text": "네! 제가 아주 예쁘게 뿌려 드릴게요! 반짝반짝 별가루야, 우리 친구들 꿈속으로 날아가라!",
           "pauseAfterMs": 450,
-          "audio": "stories/story001/audio/s05_l02.mp3",
-          "voiceStyle": "F4"
+          "audio": "stories/story001/audio/s05_l02.mp3"
         },
         {
           "character": "narrator",
@@ -201,8 +187,7 @@
           "emotion": "magical",
           "text": "바구니에서 쏟아진 황금빛 별가루가 밤하늘을 수놓자, 지구 마을의 작은 창문들이 따스하게 반짝였답니다.",
           "pauseAfterMs": 700,
-          "audio": "stories/story001/audio/s05_l03.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s05_l03.mp3"
         }
       ]
     },
@@ -218,8 +203,7 @@
           "emotion": "sleepy",
           "text": "신나게 달나라를 여행하고 나니, 어느새 몽이의 두 눈이 스르르 감기기 시작했어요.",
           "pauseAfterMs": 500,
-          "audio": "stories/story001/audio/s06_l01.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s06_l01.mp3"
         },
         {
           "character": "rabbit",
@@ -227,8 +211,7 @@
           "emotion": "sleepy",
           "text": "하암, 달님 할머니, 아기 구름아, 오늘 정말 고마웠어. 내일 밤에도 또 만나자, 잘 자...",
           "pauseAfterMs": 550,
-          "audio": "stories/story001/audio/s06_l02.mp3",
-          "voiceStyle": "F4"
+          "audio": "stories/story001/audio/s06_l02.mp3"
         },
         {
           "character": "narrator",
@@ -236,11 +219,10 @@
           "emotion": "sleepy",
           "text": "별빛 구름을 타고 집으로 돌아온 몽이는, 포근한 이불 속에서 달콤한 달나라 꿈을 꾸며 새근새근 잠들었답니다.",
           "pauseAfterMs": 900,
-          "audio": "stories/story001/audio/s06_l03.mp3",
-          "voiceStyle": "F2"
+          "audio": "stories/story001/audio/s06_l03.mp3"
         }
       ]
     }
   ],
-  "voiceEngine": "supertonic-3"
+  "voiceEngine": "qwen3-tts-1.7b-voicedesign"
 }

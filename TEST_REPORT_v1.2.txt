@@ -1,0 +1,16 @@
+DreamStory v1.2 자동 검증 리포트 (TEST_REPORT_v1.2.txt)
+====================================================================
+
+[1] JavaScript 문법 검사 (node --check): 5/5 PASS (오류 0건)
+[2] 프로젝트 구조·장면-그림-음성 일치·캐시 v1.2 검증 (verify_project.js): PASS
+
+[3] 54개 Qwen3-TTS 사전 생성 MP3 전수 ffprobe 검증:
+  - story001: 18/18 MP3 정상 (총 길이 141.7초 / 2.36분, 용량 1111.0 KB)
+  - story002: 18/18 MP3 정상 (총 길이 127.5초 / 2.12분, 용량 1000.2 KB)
+  - story003: 18/18 MP3 정상 (총 길이 131.8초 / 2.20분, 용량 1033.9 KB)
+  => 합계: 54/54 MP3 정상 (총 401.0초 / 6.68분, 3.07 MB, 누락 0건, 손상 0건)
+
+[4] 중복 재생 방지 및 동기화 로직 점검:
+  - js/voice.js: playbackToken 증가 및 stopSpeechOnly()로 장면/대사 전환 시 이전 음성 즉시 중단 확인
+  - js/player.js: HTMLAudioElement ended 이벤트 기반 자동 다음 대사/장면 전환 확인
+  - sw.js: SHELL_CACHE='dreamstory-shell-v1.2', MEDIA_CACHE='dreamstory-media-v1.2' 갱신 확인

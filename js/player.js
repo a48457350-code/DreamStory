@@ -262,7 +262,7 @@
 
       this.el.title.textContent = storyData.title;
       this.el.voiceModeBadge.textContent = storyData.scenes.some(sc => sc.lines.some(l => l.audio))
-        ? '🎙️ AI 생성 캐릭터 음성' : '🔊 무료 브라우저 TTS';
+        ? '🎙️ AI 생성 음성 (Qwen3)' : '🔊 기기 TTS (대체 음성)';
       this._renderSceneDots();
       this._renderCurrentScene(false);
       this._updatePlayButton();
@@ -301,20 +301,21 @@
 
       this.el.img.classList.add('fading');
       const loadSrc = scene.image;
+      const storyAtLoad = this.story;
       const imgLoader = new Image();
       imgLoader.onload = () => {
-        if (!this.story || this.story.scenes[this.sceneIndex].image !== loadSrc) return;
-        this.el.img.src = loadSrc;
+        if (this.story !== storyAtLoad || this.story.scenes[this.sceneIndex]?.image !== loadSrc) return;
+        this.el.img.src = global.DreamAsset(loadSrc);
         this.el.img.alt = scene.alt || this.story.title;
         this.el.img.classList.remove('fading');
       };
       imgLoader.onerror = () => {
-        if (!this.story || this.story.scenes[this.sceneIndex].image !== loadSrc) return;
-        this.el.img.src = loadSrc;
+        if (this.story !== storyAtLoad || this.story.scenes[this.sceneIndex]?.image !== loadSrc) return;
+        this.el.img.src = global.DreamAsset(loadSrc);
         this.el.img.alt = scene.alt || this.story.title;
         this.el.img.classList.remove('fading');
       };
-      imgLoader.src = loadSrc;
+      imgLoader.src = global.DreamAsset(loadSrc);
 
       const dots = this.el.sceneDots.querySelectorAll('.scene-dot');
       dots.forEach((d, idx) => {
@@ -366,7 +367,7 @@
       const nextScene = this.story.scenes[this.sceneIndex + 1];
       if (nextScene && !this.imageCache.has(nextScene.image)) {
         const pre = new Image();
-        pre.src = nextScene.image;
+        pre.src = global.DreamAsset(nextScene.image);
         this.imageCache.set(nextScene.image, pre);
       }
     }
@@ -432,8 +433,8 @@
       this.voice.speakLine(line, {
         onStart: (mode) => {
           this.el.voiceModeBadge.textContent = mode === 'audio'
-            ? '🎙️ AI 생성 캐릭터 음성'
-            : '🔊 무료 브라우저 TTS';
+            ? '🎙️ AI 생성 음성 (Qwen3)'
+            : '🔊 기기 TTS (대체 음성)';
         },
         onEnd: () => {
           if (!this.isPlaying || this.isPaused) return;

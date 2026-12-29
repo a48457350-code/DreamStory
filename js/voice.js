@@ -2,7 +2,7 @@
  * DreamStory - Multi-Character Voice, BGM & SFX Engine
  * 100% Free, Zero API Keys, Public GitHub Redistributable:
  * - Priority 1: Pre-generated character-acted Korean MP3 files synthesized locally
- *   with Supertone Supertonic 3 (BigScience Open RAIL-M License, Section 6 Output).
+ *   with Qwen3-TTS 1.7B VoiceDesign + 0.6B Base (Apache 2.0 models).
  * - Priority 2 (Fallback): Browser W3C Web Speech API (window.speechSynthesis)
  *   for stories without pre-generated MP3s or if an audio file fails to load.
  */
@@ -169,8 +169,8 @@
       this.bgmBaseVolume = typeof bgmConfig.volume === 'number' ? bgmConfig.volume : 0.22;
       this.bgmDuckVolume = typeof bgmConfig.duckVolume === 'number' ? bgmConfig.duckVolume : 0.08;
 
-      if (!this.bgmAudio.src || !this.bgmAudio.src.endsWith(bgmConfig.src)) {
-        this.bgmAudio.src = bgmConfig.src;
+      if (!this.bgmAudio.src || !this.bgmAudio.src.endsWith(global.DreamAsset(bgmConfig.src))) {
+        this.bgmAudio.src = global.DreamAsset(bgmConfig.src);
       }
       this._updateBgmVolume(this.isSpeaking);
       if (this.bgmEnabled) {
@@ -189,7 +189,7 @@
       if (!this.sfxEnabled || !sfxSrc) return;
       try {
         this.sfxAudio.pause();
-        this.sfxAudio.src = sfxSrc;
+        this.sfxAudio.src = global.DreamAsset(sfxSrc);
         this.sfxAudio.currentTime = 0;
         this.sfxAudio.volume = this.bedtimeMode ? 0.22 : 0.42;
         this.sfxAudio.play().catch(() => {});
@@ -235,7 +235,7 @@
       audio.onended = null;
       audio.onerror = null;
 
-      audio.src = line.audio;
+      audio.src = global.DreamAsset(line.audio);
       audio.currentTime = 0;
       audio.volume = Math.max(0, Math.min(1, this.userVoiceVolume));
       audio.playbackRate = this._effectiveRate();
@@ -379,8 +379,9 @@
       if (this.activeMode === 'audio') {
         this.voiceAudio.playbackRate = this._effectiveRate();
         this.voiceAudio.volume = Math.max(0, Math.min(1, this.userVoiceVolume));
+        const token = this.playbackToken;
         this.voiceAudio.play().catch(() => {
-          if (this.currentLine) {
+          if (token === this.playbackToken && !this.isPaused && this.activeMode === 'audio' && this.currentLine) {
             this.speakLine(this.currentLine, this.currentCallbacks);
           }
         });

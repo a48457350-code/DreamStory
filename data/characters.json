@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "description": "꿈나라 동화극장 등장인물별 음성 프로필 (Supertone Supertonic 3 사전 생성 MP3 + 무료 브라우저 Web Speech API 폴백)",
+  "version": "1.2.0",
+  "description": "꿈나라 동화극장 v1.2 등장인물별 음성 프로필 (Qwen3-TTS 1.7B VoiceDesign 마스터 음색 기반 사전 생성 MP3 + 무료 브라우저 Web Speech API 비상 폴백)",
   "characters": {
     "narrator": {
       "id": "narrator",
@@ -33,7 +33,7 @@
           "rateOffset": -0.04
         }
       },
-      "supertonicVoice": "F2"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "rabbit": {
       "id": "rabbit",
@@ -62,7 +62,7 @@
           "rateOffset": -0.12
         }
       },
-      "supertonicVoice": "F4"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "bear": {
       "id": "bear",
@@ -91,7 +91,7 @@
           "rateOffset": 0.04
         }
       },
-      "supertonicVoice": "M3"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "fox": {
       "id": "fox",
@@ -124,7 +124,7 @@
           "rateOffset": -0.14
         }
       },
-      "supertonicVoice": "F5"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "dino": {
       "id": "dino",
@@ -157,7 +157,7 @@
           "rateOffset": 0.08
         }
       },
-      "supertonicVoice": "M2"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "princess": {
       "id": "princess",
@@ -182,7 +182,7 @@
           "rateOffset": 0.06
         }
       },
-      "supertonicVoice": "F1"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "prince": {
       "id": "prince",
@@ -203,7 +203,7 @@
           "rateOffset": 0.06
         }
       },
-      "supertonicVoice": "M1"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "wizard": {
       "id": "wizard",
@@ -224,7 +224,7 @@
           "rateOffset": -0.05
         }
       },
-      "supertonicVoice": "M4"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "monster": {
       "id": "monster",
@@ -245,7 +245,7 @@
           "rateOffset": 0.05
         }
       },
-      "supertonicVoice": "M5"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "grandma": {
       "id": "grandma",
@@ -266,7 +266,7 @@
           "rateOffset": 0.0
         }
       },
-      "supertonicVoice": "F3"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     },
     "baby": {
       "id": "baby",
@@ -287,7 +287,7 @@
           "rateOffset": 0.06
         }
       },
-      "supertonicVoice": "M1"
+      "voiceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign + Qwen/Qwen3-TTS-12Hz-0.6B-Base"
     }
   }
 }
