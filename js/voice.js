@@ -1,9 +1,10 @@
 /**
- * DreamStory - Multi-Character Web Speech API Voice, BGM & SFX Engine
- * 100% Free, Zero Redistribution Risk:
- * Uses the W3C Web Speech API (window.speechSynthesis) built into the user's browser
- * with distinct per-character pitch, rate, emotion offsets, and Korean voice selection.
- * Also supports optional user-provided local MP3 files if added in future custom stories.
+ * DreamStory - Multi-Character Voice, BGM & SFX Engine
+ * 100% Free, Zero API Keys, Public GitHub Redistributable:
+ * - Priority 1: Pre-generated character-acted Korean MP3 files synthesized locally
+ *   with Supertone Supertonic 3 (BigScience Open RAIL-M License, Section 6 Output).
+ * - Priority 2 (Fallback): Browser W3C Web Speech API (window.speechSynthesis)
+ *   for stories without pre-generated MP3s or if an audio file fails to load.
  */
 (function (global) {
   'use strict';
@@ -11,6 +12,9 @@
   class DreamVoiceEngine {
     constructor() {
       this.characters = {};
+
+      this.voiceAudio = new Audio();
+      this.voiceAudio.preload = 'auto';
 
       this.bgmAudio = new Audio();
       this.bgmAudio.loop = true;
@@ -21,6 +25,7 @@
 
       this.playbackToken = 0;
       this.speakDelayTimer = null;
+      this.activeMode = null; // 'audio' | 'tts' | null
       this.isPaused = false;
       this.isSpeaking = false;
       this.currentLine = null;
@@ -73,6 +78,7 @@
         badgeColor: '#8B74BD',
         badgeBg: '#F3EEFF',
         avatar: '📖',
+        supertonicVoice: 'F2',
         tts: { pitch: 1.0, rate: 0.92, volume: 1.0, preferGender: 'female' },
         emotions: {}
       };
@@ -92,13 +98,13 @@
       if (!this.koVoices.length) this._loadKoreanVoices();
       if (!this.koVoices.length) return null;
 
-      // If user explicitly chose a specific Korean voice, use it
       if (this.preferredVoiceURI && this.preferredVoiceURI !== 'auto') {
-        const chosen = this.koVoices.find((v) => v.voiceURI === this.preferredVoiceURI || v.name === this.preferredVoiceURI);
+        const chosen = this.koVoices.find(
+          (v) => v.voiceURI === this.preferredVoiceURI || v.name === this.preferredVoiceURI
+        );
         if (chosen) return chosen;
       }
 
-      // Auto-select by character gender/role hints when multiple Korean voices exist
       const preferMale = profile.tts && profile.tts.preferGender === 'male';
       const malePattern = /\bmale\b|\bman\b|hyun|min|injoon|bongjin|gookmin|남|krd|krc/i;
       const femalePattern = /\bfemale\b|\bwoman\b|yuna|sora|sunhi|ji|seo|여|kra|krb/i;
@@ -110,7 +116,6 @@
       });
       if (matched) return matched;
 
-      // Deterministic spread across available Korean voices if multiple exist
       if (this.koVoices.length > 1) {
         const idStr = profile.id || 'narrator';
         let hash = 0;
@@ -130,6 +135,10 @@
       this.bedtimeMode = Boolean(settings.bedtimeMode);
       this.preferredVoiceURI = settings.preferredVoiceURI || 'auto';
 
+      // Update live audio voice volume & playbackRate immediately
+      this.voiceAudio.volume = Math.max(0, Math.min(1, this.userVoiceVolume));
+      this.voiceAudio.playbackRate = this._effectiveRate();
+
       if (!this.bgmEnabled) {
         this.bgmAudio.pause();
       } else if (this.bgmAudio.src && !this.isPaused && this.isSpeaking) {
@@ -142,7 +151,7 @@
 
     _effectiveRate() {
       const bedtimeFactor = this.bedtimeMode ? 0.90 : 1.0;
-      return Math.max(0.6, Math.min(1.5, this.rate * bedtimeFactor));
+      return Math.max(0.65, Math.min(1.5, this.rate * bedtimeFactor));
     }
 
     _updateBgmVolume(ducked) {
@@ -195,8 +204,9 @@
     }
 
     /**
-     * Speaks a single story line via browser Web Speech API with character voice profile.
-     * Strictly token-guarded to prevent overlapping speech or stale callbacks.
+     * Speaks a single story line:
+     * 1) Plays pre-generated multi-speaker MP3 (line.audio) if present
+     * 2) Falls back to browser Web Speech API if no MP3 or on playback error
      */
     speakLine(line, callbacks) {
       const cbs = callbacks || {};
@@ -208,19 +218,81 @@
       this.currentCallbacks = cbs;
       this._updateBgmVolume(true);
 
+      if (line && line.audio) {
+        this._playPreGeneratedAudio(line, token, cbs);
+        return;
+      }
+
+      this._speakWithBrowserTts(line, token, cbs);
+    }
+
+    _playPreGeneratedAudio(line, token, callbacks) {
+      if (token !== this.playbackToken) return;
+      this.activeMode = 'audio';
+      const audio = this.voiceAudio;
+
+      audio.onplay = null;
+      audio.onended = null;
+      audio.onerror = null;
+
+      audio.src = line.audio;
+      audio.currentTime = 0;
+      audio.volume = Math.max(0, Math.min(1, this.userVoiceVolume));
+      audio.playbackRate = this._effectiveRate();
+
+      audio.onplay = () => {
+        if (token !== this.playbackToken) return;
+        if (callbacks.onStart) callbacks.onStart('audio');
+      };
+
+      audio.onended = () => {
+        if (token !== this.playbackToken) return;
+        this.isSpeaking = false;
+        this.activeMode = null;
+        this._updateBgmVolume(false);
+        if (callbacks.onEnd) callbacks.onEnd();
+      };
+
+      // Prevent duplicate fallback: a failed play may also emit an error event.
+      let fallbackStarted = false;
+      const fail = (error) => {
+        if (token !== this.playbackToken || fallbackStarted || this.activeMode !== 'audio') return;
+        fallbackStarted = true;
+        audio.onplay = audio.onended = audio.onerror = null;
+        audio.pause();
+        if (error && error.name === 'NotAllowedError') {
+          this.isSpeaking = false;
+          this.activeMode = null;
+          this._updateBgmVolume(false);
+          if (callbacks.onError) callbacks.onError('음성 재생 버튼을 한 번 더 눌러 주세요.');
+          return;
+        }
+        this._speakWithBrowserTts(line, token, callbacks);
+      };
+      audio.onerror = () => fail();
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(fail);
+      } catch (error) { fail(error); }
+    }
+
+    _speakWithBrowserTts(line, token, callbacks) {
+      if (token !== this.playbackToken) return;
+      this.activeMode = 'tts';
+
       if (!this.ttsSupported) {
         this.isSpeaking = false;
+        this.activeMode = null;
         this._updateBgmVolume(false);
-        if (cbs.onError) {
-          cbs.onError('이 브라우저는 Web Speech API 음성 합성을 지원하지 않아요. Chrome 또는 Safari에서 열어 주세요.');
+        if (callbacks.onError) {
+          callbacks.onError('음성을 재생할 수 없어요. Chrome 또는 Safari에서 화면을 터치해 다시 시도해 주세요.');
         }
         return;
       }
 
-      // Small delay after cancel() avoids Chrome/Safari dropping the next utterance
       this.speakDelayTimer = setTimeout(() => {
         if (token !== this.playbackToken) return;
-        this._dispatchUtterance(line, token, cbs);
+        this._dispatchUtterance(line, token, callbacks);
       }, 45);
     }
 
@@ -254,12 +326,13 @@
 
       utter.onstart = () => {
         if (token !== this.playbackToken) return;
-        if (callbacks.onStart) callbacks.onStart(voice ? voice.name : 'ko-KR');
+        if (callbacks.onStart) callbacks.onStart('tts');
       };
 
       utter.onend = () => {
         if (token !== this.playbackToken) return;
         this.isSpeaking = false;
+        this.activeMode = null;
         this._updateBgmVolume(false);
         if (callbacks.onEnd) callbacks.onEnd();
       };
@@ -268,6 +341,7 @@
         if (token !== this.playbackToken) return;
         if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
         this.isSpeaking = false;
+        this.activeMode = null;
         this._updateBgmVolume(false);
         if (callbacks.onError) {
           callbacks.onError('기기 한국어 음성을 재생하지 못했어요. 다시 듣기 또는 다음 장면 버튼을 눌러 주세요.');
@@ -278,6 +352,7 @@
         global.speechSynthesis.speak(utter);
       } catch (e) {
         this.isSpeaking = false;
+        this.activeMode = null;
         this._updateBgmVolume(false);
         if (callbacks.onError) {
           callbacks.onError('음성 재생을 시작할 수 없어요. 화면을 터치해 다시 시도해 주세요.');
@@ -291,7 +366,9 @@
         clearTimeout(this.speakDelayTimer);
         this.speakDelayTimer = null;
       }
-      if (this.ttsSupported) {
+      if (this.activeMode === 'audio') {
+        try { this.voiceAudio.pause(); } catch (e) {}
+      } else if (this.ttsSupported) {
         try { global.speechSynthesis.pause(); } catch (e) {}
       }
       try { this.bgmAudio.pause(); } catch (e) {}
@@ -299,12 +376,19 @@
 
     resume() {
       this.isPaused = false;
-      if (this.ttsSupported) {
+      if (this.activeMode === 'audio') {
+        this.voiceAudio.playbackRate = this._effectiveRate();
+        this.voiceAudio.volume = Math.max(0, Math.min(1, this.userVoiceVolume));
+        this.voiceAudio.play().catch(() => {
+          if (this.currentLine) {
+            this.speakLine(this.currentLine, this.currentCallbacks);
+          }
+        });
+      } else if (this.ttsSupported) {
         try {
           if (global.speechSynthesis.paused) {
             global.speechSynthesis.resume();
           } else if (this.currentLine && !global.speechSynthesis.speaking) {
-            // Mobile Safari fallback where pause() may cancel speech instead of pausing
             this.speakLine(this.currentLine, this.currentCallbacks);
           }
         } catch (e) {
@@ -322,10 +406,18 @@
       this.playbackToken++;
       this.isSpeaking = false;
       this.isPaused = false;
+      this.activeMode = null;
       if (this.speakDelayTimer) {
         clearTimeout(this.speakDelayTimer);
         this.speakDelayTimer = null;
       }
+      try {
+        this.voiceAudio.onplay = null;
+        this.voiceAudio.onended = null;
+        this.voiceAudio.onerror = null;
+        this.voiceAudio.pause();
+        this.voiceAudio.currentTime = 0;
+      } catch (e) {}
       if (this.ttsSupported) {
         try { global.speechSynthesis.cancel(); } catch (e) {}
       }

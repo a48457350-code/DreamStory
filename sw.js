@@ -4,8 +4,8 @@
  * - Lazily caches played story images/audio on demand with a bounded cache size
  *   so 50-story expansion never bloats device storage.
  */
-const SHELL_CACHE = 'dreamstory-shell-v1.0';
-const MEDIA_CACHE = 'dreamstory-media-v1.0';
+const SHELL_CACHE = 'dreamstory-shell-v1.1.0';
+const MEDIA_CACHE = 'dreamstory-media-v1.1.0';
 const MAX_MEDIA_ENTRIES = 120;
 
 const SHELL_ASSETS = [
@@ -35,7 +35,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== SHELL_CACHE && key !== MEDIA_CACHE)
+          .filter((key) => /^dreamstory-(shell|media)-/.test(key) && key !== SHELL_CACHE && key !== MEDIA_CACHE)
           .map((key) => caches.delete(key))
       )
     )
@@ -56,9 +56,11 @@ async function trimMediaCache(cache) {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
 
   const isMedia = /\.(webp|mp3|png)$/i.test(url.pathname);
+  // Byte-range MP3 requests must reach the server rather than receive a cached full response.
+  if (event.request.headers.has('Range')) return;
   if (isMedia) {
     // Cache-first for immutable story illustrations & audio
     event.respondWith(

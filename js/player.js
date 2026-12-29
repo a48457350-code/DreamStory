@@ -261,6 +261,8 @@
       this._updateFavButton(global.DreamStorage.isFavorite(storyData.id));
 
       this.el.title.textContent = storyData.title;
+      this.el.voiceModeBadge.textContent = storyData.scenes.some(sc => sc.lines.some(l => l.audio))
+        ? '🎙️ AI 생성 캐릭터 음성' : '🔊 무료 브라우저 TTS';
       this._renderSceneDots();
       this._renderCurrentScene(false);
       this._updatePlayButton();
@@ -307,6 +309,7 @@
         this.el.img.classList.remove('fading');
       };
       imgLoader.onerror = () => {
+        if (!this.story || this.story.scenes[this.sceneIndex].image !== loadSrc) return;
         this.el.img.src = loadSrc;
         this.el.img.alt = scene.alt || this.story.title;
         this.el.img.classList.remove('fading');
@@ -427,8 +430,10 @@
       }
 
       this.voice.speakLine(line, {
-        onStart: () => {
-          this.el.voiceModeBadge.textContent = '🔊 무료 브라우저 TTS';
+        onStart: (mode) => {
+          this.el.voiceModeBadge.textContent = mode === 'audio'
+            ? '🎙️ AI 생성 캐릭터 음성'
+            : '🔊 무료 브라우저 TTS';
         },
         onEnd: () => {
           if (!this.isPlaying || this.isPaused) return;

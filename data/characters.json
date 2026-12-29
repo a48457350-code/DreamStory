@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "description": "꿈나라 동화극장 등장인물별 음성 프로필 (무료 브라우저 Web Speech API 전용)",
+  "version": "1.1.0",
+  "description": "꿈나라 동화극장 등장인물별 음성 프로필 (Supertone Supertonic 3 사전 생성 MP3 + 무료 브라우저 Web Speech API 폴백)",
   "characters": {
     "narrator": {
       "id": "narrator",
@@ -32,7 +32,8 @@
           "pitchOffset": 0.04,
           "rateOffset": -0.04
         }
-      }
+      },
+      "supertonicVoice": "F2"
     },
     "rabbit": {
       "id": "rabbit",
@@ -60,7 +61,8 @@
           "pitchOffset": -0.12,
           "rateOffset": -0.12
         }
-      }
+      },
+      "supertonicVoice": "F4"
     },
     "bear": {
       "id": "bear",
@@ -88,7 +90,8 @@
           "pitchOffset": 0.05,
           "rateOffset": 0.04
         }
-      }
+      },
+      "supertonicVoice": "M3"
     },
     "fox": {
       "id": "fox",
@@ -120,7 +123,8 @@
           "pitchOffset": -0.1,
           "rateOffset": -0.14
         }
-      }
+      },
+      "supertonicVoice": "F5"
     },
     "dino": {
       "id": "dino",
@@ -152,7 +156,8 @@
           "pitchOffset": 0.12,
           "rateOffset": 0.08
         }
-      }
+      },
+      "supertonicVoice": "M2"
     },
     "princess": {
       "id": "princess",
@@ -176,7 +181,8 @@
           "pitchOffset": 0.14,
           "rateOffset": 0.06
         }
-      }
+      },
+      "supertonicVoice": "F1"
     },
     "prince": {
       "id": "prince",
@@ -196,7 +202,8 @@
           "pitchOffset": 0.06,
           "rateOffset": 0.06
         }
-      }
+      },
+      "supertonicVoice": "M1"
     },
     "wizard": {
       "id": "wizard",
@@ -216,7 +223,8 @@
           "pitchOffset": -0.04,
           "rateOffset": -0.05
         }
-      }
+      },
+      "supertonicVoice": "M4"
     },
     "monster": {
       "id": "monster",
@@ -236,7 +244,8 @@
           "pitchOffset": 0.06,
           "rateOffset": 0.05
         }
-      }
+      },
+      "supertonicVoice": "M5"
     },
     "grandma": {
       "id": "grandma",
@@ -256,7 +265,8 @@
           "pitchOffset": 0.0,
           "rateOffset": 0.0
         }
-      }
+      },
+      "supertonicVoice": "F3"
     },
     "baby": {
       "id": "baby",
@@ -276,7 +286,8 @@
           "pitchOffset": 0.1,
           "rateOffset": 0.06
         }
-      }
+      },
+      "supertonicVoice": "M1"
     }
   }
 }

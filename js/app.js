@@ -188,6 +188,7 @@
             <span>${pick.durationText}</span>
             <span class="meta-dot">·</span>
             <span>${pick.sceneCount}장면</span>
+            ${pick.voiceMode === 'ai' ? '<span class="genre-chip">AI 캐릭터 음성</span>' : ''}
           </div>
           <h2>${pick.title}</h2>
           <p>${pick.summary}</p>
@@ -272,6 +273,7 @@
             <span class="duration-chip">⏱️ ${story.durationText}</span>
           </div>
           <h3 class="card-title">${story.title}</h3>
+          ${story.voiceMode === 'ai' ? '<span class="voice-mode-badge">🎙️ AI 생성 캐릭터 음성</span>' : '<span class="voice-mode-badge">기기 TTS</span>'}
           <p class="card-summary">${story.summary}</p>
           <div class="card-actions">
             <button type="button" class="btn-card-play">${hasResume ? `▶️ ${progress.sceneIndex + 1}장면 이어 듣기` : '▶️ 동화 듣기'}</button>

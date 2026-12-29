@@ -1,13 +1,43 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "targetLibrarySize": 50,
   "genres": [
-    { "id": "all", "name": "전체 동화", "icon": "📚", "targetCount": 50 },
-    { "id": "animal", "name": "동물 친구", "icon": "🐾", "targetCount": 10 },
-    { "id": "royal", "name": "공주와 왕자", "icon": "👑", "targetCount": 10 },
-    { "id": "magic", "name": "마법과 모험", "icon": "✨", "targetCount": 10 },
-    { "id": "habit", "name": "생활 습관", "icon": "🌱", "targetCount": 10 },
-    { "id": "bedtime", "name": "잠자리 동화", "icon": "🌙", "targetCount": 10 }
+    {
+      "id": "all",
+      "name": "전체 동화",
+      "icon": "📚",
+      "targetCount": 50
+    },
+    {
+      "id": "animal",
+      "name": "동물 친구",
+      "icon": "🐾",
+      "targetCount": 10
+    },
+    {
+      "id": "royal",
+      "name": "공주와 왕자",
+      "icon": "👑",
+      "targetCount": 10
+    },
+    {
+      "id": "magic",
+      "name": "마법과 모험",
+      "icon": "✨",
+      "targetCount": 10
+    },
+    {
+      "id": "habit",
+      "name": "생활 습관",
+      "icon": "🌱",
+      "targetCount": 10
+    },
+    {
+      "id": "bedtime",
+      "name": "잠자리 동화",
+      "icon": "🌙",
+      "targetCount": 10
+    }
   ],
   "stories": [
     {
@@ -22,8 +52,14 @@
       "durationText": "약 3분",
       "sceneCount": 6,
       "age": "5세 추천",
-      "characters": ["해설자", "아기 토끼 몽이", "별빛 아기 구름", "달님 할머니"],
-      "themeColor": "#E9E2FA"
+      "characters": [
+        "해설자",
+        "아기 토끼 몽이",
+        "별빛 아기 구름",
+        "달님 할머니"
+      ],
+      "themeColor": "#E9E2FA",
+      "voiceMode": "ai"
     },
     {
       "id": "story002",
@@ -37,7 +73,12 @@
       "durationText": "약 3분",
       "sceneCount": 6,
       "age": "5세 추천",
-      "characters": ["해설자", "아기 공룡 뿡이", "여우 또또", "곰 보리"],
+      "characters": [
+        "해설자",
+        "아기 공룡 뿡이",
+        "여우 또또",
+        "곰 보리"
+      ],
       "themeColor": "#E2F5E9"
     },
     {
@@ -52,7 +93,12 @@
       "durationText": "약 3분",
       "sceneCount": 6,
       "age": "5세 추천",
-      "characters": ["해설자", "작은 여우 루루", "꼬마 토끼 하양이", "곰 아저씨"],
+      "characters": [
+        "해설자",
+        "작은 여우 루루",
+        "꼬마 토끼 하양이",
+        "곰 아저씨"
+      ],
       "themeColor": "#E6EEF8"
     }
   ]
